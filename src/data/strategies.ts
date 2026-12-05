@@ -66,7 +66,7 @@ const ref = (n: number, href: string): Reference => ({
 export const STRATEGIES: Strategy[] = [
   {
     name: "Ethnic wear brand",
-    category: "Bridal & fashion expo",
+    category: "Bridal & ethnic wear",
     place: "Hyderabad",
     job: "Social relaunch",
     brief: "We're already [well known offline]. Now we want to tell people we're back on social.",
@@ -76,7 +76,7 @@ export const STRATEGIES: Strategy[] = [
     realProblem: "translation",
     offline: {
       title: "Offline · years of trust",
-      items: ["Real footfall", "Curated exhibitors", "Word of mouth across cities"],
+      items: ["Real footfall", "Loyal customers", "Word of mouth across cities"],
     },
     online: {
       title: "On the feed · today",
@@ -91,12 +91,12 @@ export const STRATEGIES: Strategy[] = [
         move: {
           kind: "tiers",
           tiers: [
-            { title: "1–2 macro names", detail: "hosted on-site" },
+            { title: "1–2 macro names", detail: "hosted in-store" },
             { title: "4–6 Telugu creators", detail: "a recurring “My Style” series" },
-            { title: "Always-on", detail: "nano creators + real attendees" },
+            { title: "Always-on", detail: "nano creators + real customers" },
           ],
         },
-        gets: "Reach, trust and volume, from a creator family people link to the show.",
+        gets: "Reach, trust and volume, from a creator family people link to the brand.",
         refsCaption: "How luxury brands run creator ecosystems",
         refs: [
           ref(1, "https://www.instagram.com/reel/CWD2TLgFRKu/"),
@@ -139,11 +139,11 @@ export const STRATEGIES: Strategy[] = [
       },
     ],
     flagship: {
-      name: "A day at the expo",
-      what: "One real bride-to-be. One timestamped day. Released as a series across the opening days.",
+      name: "A day with the brand",
+      what: "One real bride-to-be finding her look. One timestamped day. Released as a series across the relaunch.",
       timeline: [
         { time: "10:00 AM", moment: "Arrival" },
-        { time: "11:30 AM", moment: "Trying pieces across exhibitors" },
+        { time: "11:30 AM", moment: "Trying on pieces across the collection" },
         { time: "1:00 PM", moment: "A real conversation with a designer" },
         { time: "3:30 PM", moment: "The “this is the one” moment", highlight: true },
         { time: "6:00 PM", moment: "Walking out at golden hour" },
@@ -153,7 +153,7 @@ export const STRATEGIES: Strategy[] = [
     },
     shift: {
       from: "Renting attention, one paid post at a time.",
-      to: "A recurring creator ecosystem the audience links to the show.",
+      to: "A recurring creator ecosystem the audience links to the brand.",
     },
   },
 ];
