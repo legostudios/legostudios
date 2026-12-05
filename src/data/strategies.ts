@@ -167,7 +167,7 @@ export const STRATEGIES: Strategy[] = [
     place: "Hyderabad",
     job: "Personal brand",
     cover: "/strategy/cover-paediatrician.webp",
-    coverFocus: "50% 30%",
+    coverFocus: "50% 35%",
     brief: "We already have [35K+ parents] who follow us. We want to become a parenting brand people trust, not just another doctor posting tips.",
     briefShort: "35K parents follow us. We want to be a brand they trust.",
     notA: "growth",
