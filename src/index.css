@@ -2355,8 +2355,9 @@ html {
   word-spacing: 0.1em;
 }
 
-/* Services / Case Studies titles: half the extra spacing above. */
+/* Services / Case Studies titles: half the extra letter spacing above,
+   and a tighter gap between words. */
 .stack-head .page-title {
   letter-spacing: 0.03em;
-  word-spacing: 0.05em;
+  word-spacing: -0.15em;
 }
