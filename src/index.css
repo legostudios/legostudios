@@ -3024,3 +3024,10 @@ html {
 .stack-stage:not(.stack-stage--flat) .stack-card-inner {
   pointer-events: none;
 }
+
+/* Big page headings (Contact, Services, Strategy Room) can't be selected:
+   double-clicking them no longer paints the blue selection box. */
+.page-title {
+  -webkit-user-select: none;
+  user-select: none;
+}
