@@ -230,4 +230,75 @@ export const STRATEGIES: Strategy[] = [
       to: "One of the most trusted parenting and child health brands online.",
     },
   },
+  {
+    name: "Government doorstep service",
+    category: "Public services",
+    place: "Telangana",
+    job: "Statewide launch",
+    cover: "/strategy/cover-doorstep.webp",
+    brief: "We're bringing government services to people's doorsteps. Now we need [the whole state] to know it, trust it and use it.",
+    briefShort: "A new doorstep government service. The whole state needs to use it.",
+    notA: "awareness",
+    realProblem: "habit",
+    offline: {
+      title: "Already there · the service",
+      items: ["Services people already rely on", "Government backing", "Verified agents ready to visit"],
+    },
+    online: {
+      title: "In the way · today",
+      items: ["The habit of queuing at centres", "Doubts about doorstep delivery", "Low awareness in villages"],
+      note: "Nobody changes how they get a certificate because of one ad.",
+    },
+    levers: [
+      {
+        name: "Everywhere",
+        job: "Reach the city and the village, each in its own channels.",
+        usually: "A press release and a few hoardings in the capital.",
+        move: {
+          kind: "tiers",
+          tiers: [
+            { title: "Digital", detail: "Instagram, YouTube, WhatsApp, ShareChat, regional creators" },
+            { title: "Community", detail: "women's self-help groups, panchayats, village announcements" },
+            { title: "Out there", detail: "autos, buses, metros, gated communities, radio, TV, cinema" },
+          ],
+        },
+        gets: "Every household hears about it, in its own language, where it already looks.",
+      },
+      {
+        name: "Show the fix",
+        job: "Let people see their own problem, then the easier way.",
+        usually: "Ads that list services and timings.",
+        move: { kind: "beforeAfter", before: "Trips, queues, a missing document, rejected", after: "An agent at home, everything checked first" },
+        gets: "A story people recognise from their own trips to the centre.",
+      },
+      {
+        name: "Proof",
+        job: "Make citizens, not officials, the ones doing the convincing.",
+        usually: "Officials on stage, asking people to trust it.",
+        move: {
+          kind: "signals",
+          intro: "Trust built from people like them:",
+          signals: ["Citizen stories", "Verified agents", "Elders & women", "Real numbers"],
+        },
+        gets: "Word of mouth and referrals that keep adoption growing.",
+      },
+    ],
+    flagship: {
+      step: { short: "12-month plan", title: "The 12-month roadmap" },
+      name: "Launch loud, then let citizens talk",
+      what: "Four quarters, moving from awareness to advocacy.",
+      timeline: [
+        { time: "Months 1–3", moment: "Launch: walkthrough film, launch ads, radio, citizen videos" },
+        { time: "Months 4–6", moment: "Try it at home: testimonials, local-language creatives, WhatsApp" },
+        { time: "Months 7–9", moment: "Proof: documentary, agent stories, a citizen challenge" },
+        { time: "Months 10–12", moment: "Impact: statewide film, results, a final PR push", highlight: true },
+      ],
+      titleCardLabel: "The opening move",
+      titleCard: "“Leaders arrive at the launch in doorstep-service autos.”",
+    },
+    shift: {
+      from: "A government scheme people hear about once.",
+      to: "The way citizens get government services, from home.",
+    },
+  },
 ];
