@@ -70,14 +70,21 @@
     body {
       background-color: #ffffff;
     }
+    /* With JavaScript on, keep the plain search-engine copy below hidden
+       while the app loads (it would flash as unstyled text). Search engines
+       and no-JS visitors still get it. */
+    .js .seo-fallback {
+      visibility: hidden;
+    }
   </style>
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 
 <body>
   <!-- Readable content for search engines and no-JS visitors; replaced by
        the app as soon as it loads. -->
   <div id="root">
-    <main style="font-family: Georgia, serif; padding: 2rem; max-width: 48rem;">
+    <main class="seo-fallback" style="font-family: Georgia, serif; padding: 2rem; max-width: 48rem;">
       <h1>Lego Studios</h1>
       <p>Legostudios: the creative archive of today. We make brands work for the internet. Not the other way around.</p>
       <h2>Services</h2>
