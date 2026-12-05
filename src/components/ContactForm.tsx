@@ -89,8 +89,8 @@ export function ContactForm({ to, cc = [] }: { to: string; cc?: string[] }) {
   if (status === "sent") {
     return (
       <div className="cform-done" role="status">
-        <p className="cform-done-title">Thanks — message sent.</p>
-        <p className="cform-note">We'll get back to you soon.</p>
+        <p className="cform-done-title">Thanks, message sent.</p>
+        <p className="cform-note">We&apos;ll get back to you soon!</p>
         <button type="button" className="cform-again" onClick={() => setStatus("idle")}>
           Send another
         </button>

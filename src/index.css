@@ -2366,3 +2366,9 @@ html {
   letter-spacing: 0.03em;
   word-spacing: -0.15em;
 }
+
+/* Once the message is sent, the thank-you replaces the "Send a message"
+   heading too. */
+.contact2-form:has(.cform-done-title) .contact2-form-heading {
+  display: none;
+}
