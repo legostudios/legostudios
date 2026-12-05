@@ -40,8 +40,6 @@ export interface Strategy {
   brief: string;
   /** Short version of the ask for the index card. */
   briefShort: string;
-  /** What they asked for, as tags. */
-  asks: string[];
   /** The real problem: the struck-out word, then the real one. */
   notA: string;
   realProblem: string;
@@ -71,7 +69,6 @@ export const STRATEGIES: Strategy[] = [
     job: "Social relaunch",
     brief: "We're already [well known offline]. Now we want to tell people we're back on social.",
     briefShort: "We're known offline. We want to be back on social.",
-    asks: ["Influencer marketing", "Classy content", "Engaging reels", "More organic reach"],
     notA: "content",
     realProblem: "translation",
     offline: {

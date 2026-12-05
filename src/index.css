@@ -2595,20 +2595,6 @@ html {
   box-decoration-break: clone;
 }
 
-.sr-asks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px !important;
-}
-
-.sr-asks li {
-  padding: 6px 14px;
-  border: 2px solid var(--color-brand-black);
-  border-radius: 999px;
-  font-size: 1.15rem;
-}
-
 /* 02 Real problem */
 .sr-verdict {
   max-width: 18ch;

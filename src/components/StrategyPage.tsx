@@ -3,7 +3,7 @@ import { STRATEGIES, type Lever } from "../data/strategies";
 import { PageShell } from "./pages/PageShell";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const STEPS = ["Brief", "Real problem", "Levers", "Moves", "Flagship", "Outcome"];
+const STEPS = ["Brief", "Real problem", "Our approach", "Moves", "Flagship", "Outcome"];
 const TONES = ["pink", "sky", "yellow"] as const;
 
 interface Props {
@@ -104,11 +104,6 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
           <p className="sr-quote">
             “<Highlighted text={s.brief} />”
           </p>
-          <ul className="sr-asks">
-            {s.asks.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ul>
         </Step>
 
         <Step n={2} title="The real problem" tone="yellow">
@@ -143,7 +138,7 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
           </div>
         </Step>
 
-        <Step n={3} title={`${s.levers.length === 3 ? "Three" : s.levers.length} levers, ${s.levers.length === 3 ? "three" : s.levers.length} jobs`}>
+        <Step n={3} title={`Our approach: ${s.levers.length === 3 ? "three" : s.levers.length} levers`}>
           <ol className="sr-levers">
             {s.levers.map((l, i) => (
               <li key={l.name} className={`sr-lever sr-tone--${TONES[i % 3]}`}>
