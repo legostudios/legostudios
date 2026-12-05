@@ -18,7 +18,7 @@ const RETURN_MS = 650;
 const COOLDOWN_MS = 60_000;
 // Kept for the browser tab (survives a reload); in memory if storage is blocked.
 const memory = new Map<string, number>();
-const pageKey = () => "back-played:" + (typeof window === "undefined" ? "" : window.location.hash || "#/");
+const pageKey = () => "back-played:" + (typeof window === "undefined" ? "" : window.location.pathname);
 const markPlayed = () => {
   memory.set(pageKey(), Date.now());
   try { sessionStorage.setItem(pageKey(), String(Date.now())); } catch { /* blocked */ }
