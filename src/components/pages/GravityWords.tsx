@@ -132,6 +132,69 @@ export function GravityWords({ words }: Props) {
     };
     root.addEventListener("pointerdown", wake);
 
+    // Phones: tilting the phone tilts gravity, so the words slide and pile
+    // up toward whichever edge is lowest. Gravity is the real "down" seen in
+    // the screen's plane (from the device orientation), boosted a little so
+    // a gentle tilt is enough. It starts once every word has dropped in, and
+    // a ceiling then closes the top of the screen. iOS asks for permission
+    // first, which has to come from a tap, so it's requested on the first
+    // touch on the page.
+    let tilting = false;
+    const touch = window.matchMedia("(pointer: coarse)").matches && !reduced;
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (e.beta === null || e.gamma === null) return;
+      if (!tilting) {
+        if (bodies.some((b) => b.bounds.min.y < 0)) return; // still dropping in
+        tilting = true;
+        Body.setPosition(walls[3], { x: W / 2, y: -T / 2 });
+      }
+      const rad = Math.PI / 180;
+      const beta = e.beta * rad;
+      const gamma = e.gamma * rad;
+      let gx = Math.cos(beta) * Math.sin(gamma);
+      let gy = Math.sin(beta);
+      // Turn the vector with the screen in landscape.
+      const turn = ((screen.orientation?.angle ?? (window as unknown as { orientation?: number }).orientation ?? 0) * rad) || 0;
+      if (turn) [gx, gy] = [gx * Math.cos(turn) + gy * Math.sin(turn), -gx * Math.sin(turn) + gy * Math.cos(turn)];
+      gx *= 1.6;
+      gy *= 1.6;
+      const len = Math.hypot(gx, gy);
+      if (len > 1) {
+        gx /= len;
+        gy /= len;
+      }
+      const g = engine.gravity;
+      if (Math.abs(g.x - gx) > 0.02 || Math.abs(g.y - gy) > 0.02) {
+        g.x = gx;
+        g.y = gy;
+        // A sideways or upward pull frees words to tumble.
+        if (Math.abs(gx) > 0.25 || gy < 0.5) {
+          for (const b of bodies) {
+            if (b.inertia === Infinity) Body.setInertia(b, (b as Matter.Body & { freeInertia: number }).freeInertia);
+          }
+        }
+        wake();
+      }
+    };
+    const startTilt = () => {
+      window.removeEventListener("touchend", startTilt);
+      const DOE = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> } | undefined;
+      if (DOE?.requestPermission) {
+        DOE.requestPermission()
+          .then((r) => r === "granted" && window.addEventListener("deviceorientation", onTilt))
+          .catch(() => {});
+      } else if (DOE) {
+        window.addEventListener("deviceorientation", onTilt);
+      }
+    };
+    if (touch) {
+      // Listen right away (Android sends events without asking); where the
+      // browser wants permission (iOS), ask on the first tap as well.
+      window.addEventListener("deviceorientation", onTilt);
+      const DOE = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> } | undefined;
+      if (DOE?.requestPermission) window.addEventListener("touchend", startTilt);
+    }
+
     // Simulation + DOM update loop.
     let raf = 0;
     let last = performance.now();
@@ -184,7 +247,9 @@ export function GravityWords({ words }: Props) {
       // word doesn't press into the pile and get sprung back out (bounce).
       for (let i = 0; i < 2; i++) {
         for (const b of bodies) {
-          if (b.velocity.y > MAX_FALL) Body.setVelocity(b, { x: b.velocity.x, y: MAX_FALL });
+          const vx = Math.max(-MAX_FALL, Math.min(MAX_FALL, b.velocity.x));
+          const vy = Math.max(tilting ? -MAX_FALL : -Infinity, Math.min(MAX_FALL, b.velocity.y));
+          if (vx !== b.velocity.x || vy !== b.velocity.y) Body.setVelocity(b, { x: tilting ? vx : b.velocity.x, y: vy });
         }
         Engine.update(engine, dt / 2);
       }
@@ -237,6 +302,7 @@ export function GravityWords({ words }: Props) {
         let dx = 0;
         let dy = 0;
         if (bb.max.y > H + SINK) dy = H - bb.max.y;
+        else if (tilting && bb.min.y < -SINK) dy = -bb.min.y;
         if (bb.min.x < -SINK) dx = -bb.min.x;
         else if (bb.max.x > W + SINK) dx = W - bb.max.x;
         if (dx || dy) {
@@ -260,6 +326,7 @@ export function GravityWords({ words }: Props) {
       Body.setPosition(walls[0], { x: nW / 2, y: nH + T / 2 });
       Body.setPosition(walls[1], { x: -T / 2, y: nH / 2 - nH });
       Body.setPosition(walls[2], { x: nW + T / 2, y: nH / 2 - nH });
+      if (tilting) Body.setPosition(walls[3], { x: nW / 2, y: -T / 2 });
       for (const b of bodies) {
         if (b.position.x > nW - 20) Body.setPosition(b, { x: nW - 40, y: b.position.y });
         if (b.position.y > nH - 10) Body.setPosition(b, { x: b.position.x, y: nH - 40 });
@@ -272,6 +339,8 @@ export function GravityWords({ words }: Props) {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("touchend", startTilt);
+      window.removeEventListener("deviceorientation", onTilt);
       root.removeEventListener("pointerenter", onEnter);
       root.removeEventListener("pointermove", onEnter);
       root.removeEventListener("pointerleave", onLeave);
