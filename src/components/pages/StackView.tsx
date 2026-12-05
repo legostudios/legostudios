@@ -80,6 +80,14 @@ export function StackView({ items, onOpen }: StackViewProps) {
   const viewIndex = useRef<number>(STACK.introFrom);
   const [base, setBase] = useState(() => (phoneNow() ? Math.floor(STACK.introFrom) : 0));
   const [hovered, setHovered] = useState<number | null>(null);
+  // Scrolling (wheel / keys) cancels any hover, and no panel slides out
+  // again until the mouse really moves: otherwise the panel that happens to
+  // stop under a still pointer would pop out on its own.
+  const hoverPaused = useRef(false);
+  const pauseHover = () => {
+    hoverPaused.current = true;
+    setHovered(null);
+  };
   // Name of the hovered panel, shown beside the mouse pointer.
   const cursorLabel = useRef<HTMLDivElement>(null);
   // The label trails the pointer: it eases toward `labelTarget` each frame.
@@ -314,6 +322,7 @@ export function StackView({ items, onOpen }: StackViewProps) {
       const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       if (flat.current) dragPx.current += delta;
       else target.current += clamp(delta, -120, 120) / 380;
+      pauseHover();
       velocity.current = 0;
       lastInput.current = performance.now();
     };
@@ -337,6 +346,7 @@ export function StackView({ items, onOpen }: StackViewProps) {
       e.preventDefault();
       velocity.current = 0;
       lastInput.current = performance.now();
+      pauseHover();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -480,6 +490,14 @@ export function StackView({ items, onOpen }: StackViewProps) {
 
   const onPointerMove = (e: RPointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse") aimLabel(e.clientX, e.clientY);
+    // A real mouse move (not the browser re-checking after a scroll): hover
+    // exactly the panel under the pointer, or none.
+    if (e.pointerType === "mouse" && !drag.current && !flat.current && (e.movementX || e.movementY)) {
+      hoverPaused.current = false;
+      const card = (e.target as Element | null)?.closest?.(".stack-card") as HTMLElement | null;
+      const k = card ? Number(card.dataset.key) : null;
+      setHovered((h) => (h === k ? h : k));
+    }
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     const dx = e.clientX - d.x;
@@ -553,6 +571,9 @@ export function StackView({ items, onOpen }: StackViewProps) {
       className={`stack-stage${isFlat ? " stack-stage--flat" : ""}`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setHovered(null);
+      }}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
     >
@@ -579,7 +600,7 @@ export function StackView({ items, onOpen }: StackViewProps) {
               // Clickable panels show the pointing-hand cursor.
               data-cursor={onOpen ? "hand" : undefined}
               onPointerEnter={(e) => {
-                if (drag.current?.moved || e.pointerType !== "mouse") return;
+                if (drag.current?.moved || e.pointerType !== "mouse" || hoverPaused.current) return;
                 aimLabel(e.clientX, e.clientY);
                 setHovered(k);
               }}
