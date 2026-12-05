@@ -2359,12 +2359,12 @@ html {
   word-spacing: 0.1em;
 }
 
-/* Services / Case Studies titles and "Send a message": half the extra
+/* Services / Strategy Room titles and "Send a message": half the extra
    letter spacing above, and a tighter gap between words. */
 .stack-head .page-title,
 .contact2-form-heading {
   letter-spacing: 0.03em;
-  word-spacing: -0.15em;
+  word-spacing: -0.3em;
 }
 
 /* Once the message is sent, the thank-you replaces the "Send a message"

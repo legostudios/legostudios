@@ -16,14 +16,14 @@ type Nav = { menuOpen: boolean; page: PageId | null; caseDetail: number | null }
 
 // The page is kept in the address, so a refresh or a shared link reopens the
 // same page, and the browser's back/forward buttons work:
-//   /menu · /services · /strategy-room · /strategy-room/1 · /contact
-// Old "#/…" links (and /case-studies) still open the right page; the address
+//   /menu · /services · /strategyroom · /strategyroom/1 · /contact
+// Old "#/…" links (and /case-studies, /strategy-room) still open the right page; the address
 // is then tidied to the clean form. Vercel serves index.html for these paths
 // (see vercel.json).
-const SLUGS: Record<PageId, string> = { services: "services", strategyRoom: "strategy-room", contact: "contact" };
+const SLUGS: Record<PageId, string> = { services: "services", strategyRoom: "strategyroom", contact: "contact" };
 
 function toPath({ menuOpen, page, caseDetail }: Nav): string {
-  if (caseDetail !== null) return `/strategy-room/${caseDetail + 1}`;
+  if (caseDetail !== null) return `/strategyroom/${caseDetail + 1}`;
   if (page) return `/${SLUGS[page]}`;
   return menuOpen ? "/menu" : "/";
 }
@@ -35,7 +35,7 @@ function parse(route: string): Nav {
   if (first === "services") return { menuOpen: true, page: "services", caseDetail: null };
   if (first === "contact") return { menuOpen: false, page: "contact", caseDetail: null };
   if (first === "case-studies") return { menuOpen: true, page: "strategyRoom", caseDetail: null };
-  if (first === "strategy-room") {
+  if (first === "strategyroom" || first === "strategy-room") {
     const n = Number(second);
     const detail = Number.isInteger(n) && n >= 1 && n <= STRATEGIES.length ? n - 1 : null;
     return { menuOpen: true, page: "strategyRoom", caseDetail: detail };
