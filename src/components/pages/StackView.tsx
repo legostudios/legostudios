@@ -4,7 +4,6 @@ import {
   STACK,
   cardSize,
   depthFor,
-  expoInOut,
   expoOut,
   layoutSize,
   projectCorners,
@@ -12,7 +11,6 @@ import {
   restCamera,
   sampleTween,
   tweenDone,
-  type Cam,
   type Pose,
   type Tween,
 } from "../../lib/mobileStack";
@@ -76,8 +74,6 @@ export function StackView({ items, onOpen }: StackViewProps) {
   const pops = useRef(new Map<number, Tween>());
   const poses = useRef(new Map<number, Pose & { layoutW: number; layoutH: number }>());
   const dragScaleTimer = useRef(0);
-  // The card currently flying open, hidden in the stack so it isn't drawn twice.
-  const hiddenKey = useRef<number | null>(null);
   // Phone slot window follows the intro offset as well as the scroll position.
   const viewIndex = useRef<number>(STACK.introFrom);
   const [base, setBase] = useState(() => (phoneNow() ? Math.floor(STACK.introFrom) : 0));
@@ -182,7 +178,7 @@ export function StackView({ items, onOpen }: StackViewProps) {
           layoutH: lay.h,
         };
         poses.current.set(k, pose);
-        const onStage = Math.abs(spot.z) < STACK.visibleZ && k !== hiddenKey.current;
+        const onStage = Math.abs(spot.z) < STACK.visibleZ;
         if (!onStage) {
           card.style.opacity = "0";
           card.style.pointerEvents = "none";
@@ -353,93 +349,6 @@ export function StackView({ items, onOpen }: StackViewProps) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-
-  // Phones: the tapped card yaws flat, the camera dollies in (as on the
-  // reference, 1.25s), then the quad eases onto the study's main image.
-  const flyOpen = (key: number, image: string) => {
-    const pose0 = poses.current.get(key);
-    const stageEl = stage.current;
-    if (!pose0 || !stageEl) return;
-    const origin = stageEl.getBoundingClientRect();
-    const viewW = stageEl.clientWidth;
-    const viewH = stageEl.clientHeight;
-    const cam0 = restCamera(viewW, viewH);
-    const cam1: Cam = { y: 0, z: viewW < 640 ? STACK.openCamZNarrow : STACK.openCamZWide };
-    const fly = document.createElement("div");
-    fly.className = "stack-fly-card";
-    fly.style.width = `${pose0.layoutW}px`;
-    fly.style.height = `${pose0.layoutH}px`;
-    const sheet = document.createElement("div");
-    sheet.className = "stack-card-inner";
-    const img = document.createElement("img");
-    img.src = image;
-    img.alt = "";
-    const glass = document.createElement("span");
-    glass.className = "stack-glass";
-    sheet.append(img, glass);
-    fly.append(sheet);
-    document.body.appendChild(fly);
-    hiddenKey.current = key;
-    const t0 = performance.now();
-    let dest: DOMRect | null = null;
-    let opened = false;
-    const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / STACK.openMs);
-      const moveT = Math.min(1, (now - t0) / STACK.openMoveMs);
-      const pose: Pose = {
-        x: pose0.x * (1 - expoOut(moveT)),
-        z: pose0.z * (1 - expoOut(moveT)),
-        ry: STACK.yaw * (1 - expoInOut(t)),
-        wx: 0,
-        wy: 0,
-        ax: pose0.ax * (1 - expoOut(moveT)),
-        bw: pose0.bw,
-        bh: pose0.bh,
-        scale: 1,
-      };
-      const cam: Cam = {
-        y: cam0.y + (cam1.y - cam0.y) * expoInOut(t),
-        z: cam0.z + (cam1.z - cam0.z) * expoInOut(t),
-      };
-      let corners = projectCorners(pose, cam, viewW, viewH).map((p) => ({
-        x: p.x + origin.left,
-        y: p.y + origin.top,
-      }));
-      if (!dest) {
-        const el = document.querySelector<HTMLElement>(".page--detail .cs-image");
-        if (el) dest = el.getBoundingClientRect();
-      }
-      // Once the card is facing the camera, carry it onto the study photo.
-      if (dest && t > 0.55) {
-        const u = expoOut((t - 0.55) / 0.45);
-        const onto = [
-          { x: dest.left, y: dest.top },
-          { x: dest.right, y: dest.top },
-          { x: dest.right, y: dest.bottom },
-          { x: dest.left, y: dest.bottom },
-        ];
-        corners = corners.map((p, i) => ({
-          x: p.x + (onto[i].x - p.x) * u,
-          y: p.y + (onto[i].y - p.y) * u,
-        }));
-      }
-      fly.style.transform = quadMatrix(pose0.layoutW, pose0.layoutH, corners);
-      fly.style.opacity = t > 0.92 ? String(Math.max(0, 1 - (t - 0.92) / 0.08)) : "1";
-      // Let the card start yawing on the pink stack, then open the study
-      // underneath so the quad can land on its photo.
-      if (!opened && now - t0 > 420) {
-        opened = true;
-        onOpen?.(itemAt(key));
-      }
-      if (t < 1) requestAnimationFrame(step);
-      else {
-        fly.remove();
-        hiddenKey.current = null;
-        if (!opened) onOpen?.(itemAt(key));
-      }
-    };
-    requestAnimationFrame(step);
-  };
 
   // Drag along the diagonal: toward the bottom-left pulls panels forward.
   const onPointerDown = (e: RPointerEvent<HTMLDivElement>) => {
@@ -614,8 +523,7 @@ export function StackView({ items, onOpen }: StackViewProps) {
                 // Stop any glide so nothing moves while the card opens.
                 velocity.current = 0;
                 if (!flat.current) target.current = pos.current;
-                if (flat.current && !reduced && onOpen) flyOpen(k, item.image);
-                else onOpen?.(i);
+                onOpen?.(i);
               }}
             >
               <button

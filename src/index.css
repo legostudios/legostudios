@@ -2281,23 +2281,6 @@ html {
   transition: none;
 }
 
-/* The tapped card, drawn above the opening study. The inner sheet is a
-   .stack-card-inner, so it uses the same glass as the stack. */
-.stack-fly-card {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 95;
-  pointer-events: none;
-  transform-origin: 0 0;
-  will-change: transform, opacity;
-}
-
-.stack-fly-card .stack-card-inner {
-  transform: none;
-  transition: none;
-}
-
 /* No browser selection / focus rings or tap highlights anywhere on the site
    (the blue box that appeared around the menu square and other buttons after
    clicking or tapping). */

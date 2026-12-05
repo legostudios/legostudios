@@ -6,7 +6,9 @@ import { StackView, type StackItem } from "./StackView";
 // breakdowns so far they repeat in turn; each panel shows its brand's cover
 // photo and opens its breakdown.
 const MIN_PANELS = 5;
-const COUNT = Math.max(MIN_PANELS, STRATEGIES.length);
+// A whole number of rounds, so the loop never puts the same brand side by side
+// where it wraps (5 panels of 2 brands would put #5 next to #1).
+const COUNT = Math.ceil(MIN_PANELS / STRATEGIES.length) * STRATEGIES.length;
 
 const ITEMS: StackItem[] = Array.from({ length: COUNT }, (_, i) => {
   const s = STRATEGIES[i % STRATEGIES.length];
