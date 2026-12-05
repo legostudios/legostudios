@@ -3064,6 +3064,194 @@ html {
   .sr-timeline li.is-key::before { left: -37px; }
 }
 
+/* Deeper breakdowns: the reasoning behind each step (all optional). */
+.sr-insight {
+  max-width: 62ch;
+  margin-top: clamp(16px, 3vh, 28px) !important;
+  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+  line-height: 1.25;
+}
+
+.sr-challenges {
+  margin-top: clamp(32px, 6vh, 56px);
+}
+
+.sr-challenges > h3,
+.sr-outcomes > h3 {
+  margin-bottom: 14px !important;
+}
+
+.sr-challenges ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 2px solid var(--color-brand-black);
+  border-left: 2px solid var(--color-brand-black);
+  background: var(--color-brand-white);
+}
+
+.sr-challenges li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  column-gap: 12px;
+  align-content: start;
+  padding: 16px 18px;
+  border-right: 2px solid var(--color-brand-black);
+  border-bottom: 2px solid var(--color-brand-black);
+}
+
+.sr-ch-n {
+  grid-row: span 2;
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-variation-settings: "ELSH" 50;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.sr-challenges b {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sr-challenges p {
+  margin-top: 4px !important;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.sr-move > .sr-why {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 20px 32px;
+  border-top: 2px solid var(--color-brand-black);
+  border-right: 0;
+}
+
+.sr-why p {
+  max-width: 60ch;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.sr-examples {
+  display: grid;
+  gap: 6px;
+}
+
+.sr-examples li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.sr-examples li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 8px;
+  height: 8px;
+  background: var(--color-brand-pink);
+}
+
+.sr-phases {
+  display: grid;
+  grid-template-columns: repeat(min(var(--n, 3), 4), minmax(0, 1fr));
+  gap: 14px;
+  margin-top: clamp(28px, 5vh, 44px);
+}
+
+.sr-phase {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 2px solid var(--color-brand-white);
+}
+
+.sr-phase.is-key { border-color: var(--color-brand-yellow); }
+.sr-phase.is-key .sr-time { color: var(--color-brand-yellow); }
+
+.sr-phase-title {
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.sr-phase h4 {
+  margin-bottom: 6px !important;
+  color: var(--color-brand-sky);
+}
+
+.sr-phase p {
+  font-size: 1.15rem;
+  line-height: 1.22;
+}
+
+.sr-phase-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sr-phase-focus li {
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.sr-outcomes {
+  margin-bottom: clamp(36px, 7vh, 64px);
+}
+
+.sr-outcomes ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sr-outcomes li {
+  padding: 16px 18px;
+  border: 2px solid var(--color-brand-black);
+  background: var(--color-brand-white);
+}
+
+.sr-outcomes b {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sr-outcomes p {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+@media (max-width: 1100px) {
+  .sr-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sr-outcomes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .sr-challenges ol,
+  .sr-phases,
+  .sr-outcomes ul,
+  .sr-move > .sr-why {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sr-move > .sr-why { border-top: 0; }
+}
+
 /* Desktop 3D stack: only a panel's resting spot counts for hover and click,
    not the part that slides out. Otherwise a panel sliding back passes under
    the pointer, re-hovers itself and flickers in and out. */

@@ -110,6 +110,7 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
           <p className="sr-verdict">
             Not a <s>{s.notA}</s> problem. A {s.realProblem} problem.
           </p>
+          {s.insight && <p className="sr-insight">{s.insight}</p>}
           <div className="sr-split">
             <div className="sr-side">
               <h3 className="sr-label">{s.offline.title}</h3>
@@ -136,6 +137,20 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
               <p className="sr-note">{s.online.note}</p>
             </div>
           </div>
+          {s.challenges?.length ? (
+            <div className="sr-challenges">
+              <h3 className="sr-label">Why it’s harder than it looks</h3>
+              <ol>
+                {s.challenges.map((c, i) => (
+                  <li key={c.issue}>
+                    <span className="sr-ch-n">{pad(i + 1)}</span>
+                    <b>{c.issue}</b>
+                    <p>{c.why}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
         </Step>
 
         <Step n={3} title={`Our approach: ${s.levers.length === 3 ? "three" : s.levers.length} levers`}>
@@ -169,6 +184,26 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
                 <h4 className="sr-label">Gets you</h4>
                 <p>{l.gets}</p>
               </div>
+              {l.why || l.examples ? (
+                <div className="sr-why">
+                  {l.why && (
+                    <div>
+                      <h4 className="sr-label">Why we proposed it</h4>
+                      <p>{l.why}</p>
+                    </div>
+                  )}
+                  {l.examples && (
+                    <div>
+                      <h4 className="sr-label">{l.examples.label}</h4>
+                      <ul className="sr-examples">
+                        {l.examples.items.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              ) : null}
               {l.refs?.length ? (
               <div className="sr-refs">
                 <h4 className="sr-label">What shaped our thinking · {l.refsCaption}</h4>
@@ -197,6 +232,38 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
               </li>
             ))}
           </ol>
+          {s.flagship.timeline.some((t) => t.goal || t.focus || t.why) && (
+            <div className="sr-phases" style={{ "--n": s.flagship.timeline.length } as CSSProperties}>
+              {s.flagship.timeline.map((t) => (
+                <article key={t.time} className={`sr-phase ${t.highlight ? "is-key" : ""}`}>
+                  <span className="sr-time">{t.time}</span>
+                  <p className="sr-phase-title">{t.moment}</p>
+                  {t.goal && (
+                    <div>
+                      <h4 className="sr-label">Goal</h4>
+                      <p>{t.goal}</p>
+                    </div>
+                  )}
+                  {t.focus?.length ? (
+                    <div>
+                      <h4 className="sr-label">Focus</h4>
+                      <ul className="sr-phase-focus">
+                        {t.focus.map((f) => (
+                          <li key={f}>{f}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                  {t.why && (
+                    <div>
+                      <h4 className="sr-label">Why</h4>
+                      <p>{t.why}</p>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
           {s.flagship.titleCard && (
             <div className="sr-titlecard">
               <span className="sr-label">{s.flagship.titleCardLabel}</span>
@@ -206,6 +273,19 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
         </Step>
 
         <Step n={6} title="The shift" tone="sky">
+          {s.outcomes?.length ? (
+            <div className="sr-outcomes">
+              <h3 className="sr-label">What it sets up</h3>
+              <ul>
+                {s.outcomes.map((o) => (
+                  <li key={o.title}>
+                    <b>{o.title}</b>
+                    <p>{o.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <div className="sr-shift">
             <div className="sr-shift-from">
               <s>{s.shift.from}</s>
