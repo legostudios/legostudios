@@ -7,20 +7,21 @@ import { Menu, type PageId } from "./components/Menu";
 // Services (with its physics engine) loads as a separate file right after the
 // homepage is up, so it doesn't slow the first screen down.
 const ServicesPage = lazy(() => import("./components/pages/ServicesPage").then((m) => ({ default: m.ServicesPage })));
-import { CaseStudiesPage } from "./components/pages/CaseStudiesPage";
+import { StrategyRoomPage } from "./components/pages/StrategyRoomPage";
 import { ContactPage } from "./components/pages/ContactPage";
-import { CaseStudyPage } from "./components/CaseStudyPage";
-import { CASE_STUDIES } from "./data/caseStudies";
+import { StrategyPage } from "./components/StrategyPage";
+import { STRATEGIES } from "./data/strategies";
 
 type Nav = { menuOpen: boolean; page: PageId | null; caseDetail: number | null };
 
 // The page is kept in the address (a "#" route), so a refresh or a shared
 // link reopens the same page, and the browser's back/forward buttons work:
-//   #/menu · #/services · #/case-studies · #/case-studies/2 · #/contact
-const SLUGS: Record<PageId, string> = { services: "services", caseStudies: "case-studies", contact: "contact" };
+//   #/menu · #/services · #/strategy-room · #/strategy-room/1 · #/contact
+// (old #/case-studies links open the Strategy Room).
+const SLUGS: Record<PageId, string> = { services: "services", strategyRoom: "strategy-room", contact: "contact" };
 
 function toHash({ menuOpen, page, caseDetail }: Nav): string {
-  if (caseDetail !== null) return `#/case-studies/${caseDetail + 1}`;
+  if (caseDetail !== null) return `#/strategy-room/${caseDetail + 1}`;
   if (page) return `#/${SLUGS[page]}`;
   return menuOpen ? "#/menu" : "";
 }
@@ -31,16 +32,17 @@ function fromHash(hash: string): Nav {
   if (first === "menu") return { menuOpen: true, page: null, caseDetail: null };
   if (first === "services") return { menuOpen: true, page: "services", caseDetail: null };
   if (first === "contact") return { menuOpen: false, page: "contact", caseDetail: null };
-  if (first === "case-studies") {
+  if (first === "case-studies") return { menuOpen: true, page: "strategyRoom", caseDetail: null };
+  if (first === "strategy-room") {
     const n = Number(second);
-    const detail = Number.isInteger(n) && n >= 1 && n <= CASE_STUDIES.length ? n - 1 : null;
-    return { menuOpen: true, page: "caseStudies", caseDetail: detail };
+    const detail = Number.isInteger(n) && n >= 1 && n <= STRATEGIES.length ? n - 1 : null;
+    return { menuOpen: true, page: "strategyRoom", caseDetail: detail };
   }
   return { menuOpen: false, page: null, caseDetail: null };
 }
 
 // Navigation is three stacked layers over the home page:
-//   menu (pink)  →  page (Services / Case Studies / Contact)  →  case study.
+//   menu (pink)  →  page (Services / Strategy Room / Contact)  →  one breakdown.
 // Back (top-right on every page) steps down one layer. The home-page
 // Contact link opens the Contact page without the menu, so Back goes home.
 export default function App() {
@@ -96,6 +98,11 @@ export default function App() {
   }, [onMenuOnly]);
 
   const openContactFromHome = useCallback(() => setPage("contact"), []);
+  // "Send us your problem" in the Strategy Room opens Contact.
+  const openContact = useCallback(() => {
+    setCaseDetail(null);
+    setPage("contact");
+  }, []);
 
   useEffect(() => {
     if (isHome) return;
@@ -113,7 +120,7 @@ export default function App() {
       ? null
       : page === "services"
         ? "sky"
-        : page === "caseStudies"
+        : page === "strategyRoom"
           ? "pink"
           : page === null && menuOpen
             ? "pink"
@@ -141,18 +148,15 @@ export default function App() {
       <Suspense fallback={null}>
         <ServicesPage open={page === "services"} onBack={back} />
       </Suspense>
-      <CaseStudiesPage
-        open={page === "caseStudies"}
+      <StrategyRoomPage
+        open={page === "strategyRoom"}
         onBack={back}
         onSelect={setCaseDetail}
+        onContact={openContact}
       />
       <ContactPage open={page === "contact"} onBack={back} />
 
-      <CaseStudyPage
-        index={caseDetail}
-        onBack={back}
-        onNavigate={setCaseDetail}
-      />
+      <StrategyPage index={caseDetail} onBack={back} onContact={openContact} />
 
       <MenuButton onClick={onMenuButton} skip={squareSkip} />
     </>

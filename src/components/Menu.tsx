@@ -3,11 +3,11 @@ import { usePresence } from "../hooks/usePresence";
 import { Folder, type FolderTheme } from "./Folder";
 import { BackButton } from "./BackButton";
 
-export type PageId = "services" | "caseStudies" | "contact";
+export type PageId = "services" | "strategyRoom" | "contact";
 
 const FOLDERS: { label: string; id: PageId; theme: FolderTheme }[] = [
   { label: "services", id: "services", theme: "blue" },
-  { label: "case studies", id: "caseStudies", theme: "orange" },
+  { label: "strategy room", id: "strategyRoom", theme: "orange" },
   { label: "contact", id: "contact", theme: "green" },
 ];
 
@@ -37,7 +37,7 @@ interface MenuProps {
   onBack: () => void;
 }
 
-// Full-screen brand-pink menu: desktop-style folders (Services, Case Studies,
+// Full-screen brand-pink menu: desktop-style folders (Services, Strategy Room,
 // Contact) that can be dragged anywhere on the screen. A short click opens a
 // folder; a drag just moves it.
 export function Menu({ open, onOpenPage, onBack }: MenuProps) {
