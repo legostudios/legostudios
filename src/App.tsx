@@ -152,7 +152,6 @@ export default function App() {
         open={page === "strategyRoom"}
         onBack={back}
         onSelect={setCaseDetail}
-        onContact={openContact}
       />
       <ContactPage open={page === "contact"} onBack={back} />
 
