@@ -26,17 +26,20 @@ interface MenuButtonProps {
   onClick: () => void;
   /** Leave this colour out of the cycle (the page background is that colour). */
   skip?: SquareSkip;
+  /** "Menu" on the homepage, "Home" everywhere else. */
+  label?: string;
 }
 
 // The menu button: a pixel-art square, top-left on every page, flashing through
-// the brand colours (pink → sky blue → yellow). Clicking it opens the menu
-// (or closes it when the menu is showing).
-export function MenuButton({ onClick, skip = null }: MenuButtonProps) {
+// the brand colours (pink → sky blue → yellow). On the homepage it opens the
+// menu; on every other page it takes you home.
+export function MenuButton({ onClick, skip = null, label = "Menu" }: MenuButtonProps) {
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label="Menu"
+      aria-label={label}
+      title={label}
       className={`menu-square ${skip ? `menu-square--skip-${skip}` : ""}`}
     >
       <PixelIcon className="menu-square-box" rects={RECTS} grid={GRID.length} />
