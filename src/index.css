@@ -3027,3 +3027,14 @@ html {
   .sr-timeline li::before { left: -34px; }
   .sr-timeline li.is-key::before { left: -37px; }
 }
+
+/* Desktop 3D stack: only a panel's resting spot counts for hover and click,
+   not the part that slides out. Otherwise a panel sliding back passes under
+   the pointer, re-hovers itself and flickers in and out. */
+.stack-stage:not(.stack-stage--flat) .stack-card {
+  cursor: pointer;
+}
+
+.stack-stage:not(.stack-stage--flat) .stack-card-inner {
+  pointer-events: none;
+}
