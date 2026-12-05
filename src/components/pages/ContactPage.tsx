@@ -19,7 +19,8 @@ interface Props {
 // LinkedIn's bare "in" letters — outlined and detailed in black ("#") and
 // filled with its brand colour ("f"). All span the same 13px width so they
 // read as one size. "." is transparent.
-// Drawn at 2px per pixel, the same as the Back arrow (26px wide).
+// Drawn at 2.5px per pixel (a little bigger than the Back arrow), which is
+// exactly 5 screen pixels on Retina displays so the pixels stay sharp.
 const ICON_GRID = 15;
 const MAIL = [
   "...............",
@@ -102,7 +103,7 @@ export function ContactPage({ open, onBack }: Props) {
                   className={`contact-icon contact-icon--${l.tone}`}
                   {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 >
-                  <PixelIcon rects={toRects(l.grid)} grid={ICON_GRID} size={ICON_GRID * 2} />
+                  <PixelIcon rects={toRects(l.grid)} grid={ICON_GRID} size={ICON_GRID * 2.5} />
                 </a>
               </li>
             ))}
