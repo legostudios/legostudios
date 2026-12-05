@@ -13,20 +13,36 @@ const HOPS = [
 // After the second dodge it slides back home and stays there to be clicked.
 const RETURN_MS = 650;
 
+// Once the game has played on a page, that page's arrow stays put for a
+// minute (then the game can play again).
+const COOLDOWN_MS = 60_000;
+// Kept for the browser tab (survives a reload); in memory if storage is blocked.
+const memory = new Map<string, number>();
+const pageKey = () => "back-played:" + (typeof window === "undefined" ? "" : window.location.hash || "#/");
+const markPlayed = () => {
+  memory.set(pageKey(), Date.now());
+  try { sessionStorage.setItem(pageKey(), String(Date.now())); } catch { /* blocked */ }
+};
+const coolingDown = () => {
+  let t = memory.get(pageKey()) ?? 0;
+  try { t = Math.max(t, Number(sessionStorage.getItem(pageKey())) || 0); } catch { /* blocked */ }
+  return Date.now() - t < COOLDOWN_MS;
+};
+
 const canDodge = () =>
   typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // The pixel Back arrow. On desktop it playfully steps aside from the mouse
 // twice, then slides back to its normal place and stays put to be clicked. Touch screens and
-// keyboard users get a normal button. It resets every time its page opens
-// (the page unmounts it when closed).
+// keyboard users get a normal button. It plays once per page, then that page's
+// arrow stays still for a minute.
 export function BackButton({ onClick, className }: { onClick: () => void; className: string }) {
   const ref = useRef<HTMLButtonElement>(null);
   const dodges = useRef(0);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   const onPointerEnter = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || dodges.current >= DODGES || !canDodge()) return;
+    if (e.pointerType !== "mouse" || dodges.current >= DODGES || !canDodge() || coolingDown()) return;
     const el = ref.current;
     if (!el) return;
     const hop = HOPS[dodges.current];
@@ -41,6 +57,7 @@ export function BackButton({ onClick, className }: { onClick: () => void; classN
     const x = Math.min(Math.max(hop.x, m - homeX), window.innerWidth - m - r.width - homeX);
     const y = Math.min(Math.max(hop.y, m - homeY), window.innerHeight - m - r.height - homeY);
     setOffset({ x, y });
+    if (dodges.current >= DODGES) markPlayed();
     if (dodges.current >= DODGES) window.setTimeout(() => setOffset({ x: 0, y: 0 }), RETURN_MS);
   };
 
