@@ -23,6 +23,8 @@ export interface StackItem {
   /** Short line shown beside the title on hover (e.g. headline numbers). */
   meta?: string;
   image: string;
+  /** Which part of the photo to keep when a panel crops it (CSS object-position). */
+  focus?: string;
 }
 
 interface StackViewProps {
@@ -625,6 +627,7 @@ export function StackView({ items, onOpen }: StackViewProps) {
                 <img
                   src={item.image}
                   alt=""
+                  style={item.focus ? { objectPosition: item.focus } : undefined}
                   draggable={false}
                   onLoad={(e) => {
                     // Phones size each card to its image's real proportions.

@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { STRATEGIES, type Lever } from "../data/strategies";
 import { PageShell } from "./pages/PageShell";
 
@@ -92,7 +92,7 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
             ))}
           </div>
           <ol className="sr-path sr-label">
-            {STEPS.map((t, i) => (
+            {STEPS.map((t, i) => (i === 4 && s.flagship.step ? s.flagship.step.short : t)).map((t, i) => (
               <li key={t}>
                 {pad(i + 1)} {t}
               </li>
@@ -169,6 +169,7 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
                 <h4 className="sr-label">Gets you</h4>
                 <p>{l.gets}</p>
               </div>
+              {l.refs?.length ? (
               <div className="sr-refs">
                 <h4 className="sr-label">What shaped our thinking · {l.refsCaption}</h4>
                 <div className="sr-ref-row">
@@ -180,14 +181,15 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
                   ))}
                 </div>
               </div>
+              ) : null}
             </article>
           ))}
         </Step>
 
-        <Step n={5} title="Flagship format" tone="black">
+        <Step n={5} title={s.flagship.step?.title ?? "Flagship format"} tone="black">
           <p className="sr-fmt">{s.flagship.name}</p>
           <p className="sr-what">{s.flagship.what}</p>
-          <ol className="sr-timeline">
+          <ol className="sr-timeline" style={{ "--n": s.flagship.timeline.length } as CSSProperties}>
             {s.flagship.timeline.map((t) => (
               <li key={t.time} className={t.highlight ? "is-key" : ""}>
                 <span className="sr-time">{t.time}</span>
@@ -195,10 +197,12 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
               </li>
             ))}
           </ol>
-          <div className="sr-titlecard">
-            <span className="sr-label">{s.flagship.titleCardLabel}</span>
-            <span className="sr-titlecard-line">{s.flagship.titleCard}</span>
-          </div>
+          {s.flagship.titleCard && (
+            <div className="sr-titlecard">
+              <span className="sr-label">{s.flagship.titleCardLabel}</span>
+              <span className="sr-titlecard-line">{s.flagship.titleCard}</span>
+            </div>
+          )}
         </Step>
 
         <Step n={6} title="The shift" tone="sky">

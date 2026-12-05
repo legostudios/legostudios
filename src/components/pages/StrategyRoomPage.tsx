@@ -1,11 +1,10 @@
 import { STRATEGIES } from "../../data/strategies";
-import { SHOWCASE_IMAGES } from "../../data/showcaseImages";
 import { PageShell, PageTitle } from "./PageShell";
 import { StackView, type StackItem } from "./StackView";
 
-// The 3D stack always shows at least this many panels. With only one
-// breakdown so far, every panel opens it; as more are added they take over
-// the panels in turn.
+// The 3D stack always shows at least this many panels. With only a few
+// breakdowns so far they repeat in turn; each panel shows its brand's cover
+// photo and opens its breakdown.
 const MIN_PANELS = 5;
 const COUNT = Math.max(MIN_PANELS, STRATEGIES.length);
 
@@ -14,7 +13,8 @@ const ITEMS: StackItem[] = Array.from({ length: COUNT }, (_, i) => {
   return {
     title: s.name,
     meta: `${s.category}  ·  ${s.place}`,
-    image: SHOWCASE_IMAGES[i % SHOWCASE_IMAGES.length],
+    image: s.cover,
+    focus: s.coverFocus,
   };
 });
 

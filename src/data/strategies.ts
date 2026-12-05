@@ -24,9 +24,9 @@ export interface Lever {
     | { kind: "tiers"; tiers: { title: string; detail: string }[] }
     | { kind: "beforeAfter"; before: string; after: string }
     | { kind: "signals"; intro: string; signals: string[] };
-  /** What shaped our thinking. */
-  refsCaption: string;
-  refs: Reference[];
+  /** What shaped our thinking (optional: leave out when there are no refs). */
+  refsCaption?: string;
+  refs?: Reference[];
 }
 
 export interface Strategy {
@@ -36,6 +36,10 @@ export interface Strategy {
   place: string;
   /** Tag for the type of job, e.g. "Social relaunch". */
   job: string;
+  /** Photo on the brand's Strategy Room stack panel (in public/). */
+  cover: string;
+  /** Part of the cover to keep when a panel crops it (CSS object-position). */
+  coverFocus?: string;
   /** The brand's ask in their words; the part inside [ ] is highlighted. */
   brief: string;
   /** Short version of the ask for the index card. */
@@ -47,11 +51,13 @@ export interface Strategy {
   online: { title: string; items: string[]; note: string };
   levers: Lever[];
   flagship: {
+    /** Step 5's name; defaults to "Flagship" / "Flagship format". */
+    step?: { short: string; title: string };
     name: string;
     what: string;
     timeline: { time: string; moment: string; highlight?: boolean }[];
-    titleCardLabel: string;
-    titleCard: string;
+    titleCardLabel?: string;
+    titleCard?: string;
   };
   shift: { from: string; to: string };
 }
@@ -67,6 +73,8 @@ export const STRATEGIES: Strategy[] = [
     category: "Bridal & ethnic wear",
     place: "Hyderabad",
     job: "Social relaunch",
+    cover: "/strategy/cover-ethnic-wear.webp",
+    coverFocus: "50% 45%",
     brief: "We're already [well known offline]. Now we want to tell people we're back on social.",
     briefShort: "We're known offline. We want to be back on social.",
     notA: "content",
@@ -151,6 +159,75 @@ export const STRATEGIES: Strategy[] = [
     shift: {
       from: "Renting attention, one paid post at a time.",
       to: "A recurring creator ecosystem the audience links to the brand.",
+    },
+  },
+  {
+    name: "Paediatrician's personal brand",
+    category: "Parenting & child health",
+    place: "Hyderabad",
+    job: "Personal brand",
+    cover: "/strategy/cover-paediatrician.webp",
+    coverFocus: "50% 30%",
+    brief: "We already have [35K+ parents] who follow us. We want to become a parenting brand people trust, not just another doctor posting tips.",
+    briefShort: "35K parents follow us. We want to be a brand they trust.",
+    notA: "growth",
+    realProblem: "positioning",
+    offline: {
+      title: "Already there · the doctor",
+      items: ["Real paediatric expertise", "An audience that trusts her", "Strong emotional connect"],
+    },
+    online: {
+      title: "On the feed · today",
+      items: ["No clear content strategy", "Inconsistent look and editing", "Informative, not emotionally engaging"],
+      note: "The audience exists. The positioning can go much bigger.",
+    },
+    levers: [
+      {
+        name: "Trust",
+        job: "Make parents feel safe before teaching them anything.",
+        usually: "Facts, warnings and dos and don'ts. Correct, but it makes parents anxious.",
+        move: {
+          kind: "signals",
+          intro: "Every post built so parents come away feeling:",
+          signals: ["Safe", "Understood", "Reassured", "Informed, without fear"],
+        },
+        gets: "Parents who relax, relate and keep coming back.",
+      },
+      {
+        name: "Authority",
+        job: "Turn one-off tips into formats people recognise.",
+        usually: "A different topic every day, with no format anyone remembers.",
+        move: {
+          kind: "tiers",
+          tiers: [
+            { title: "Parenting Explained", detail: "everyday worries, made simple" },
+            { title: "Ask the Doctor", detail: "real questions from real parents" },
+            { title: "Myth Busters", detail: "feeding, immunity and baby myths, settled" },
+          ],
+        },
+        gets: "A modern paediatric voice, with signature series parents wait for.",
+      },
+      {
+        name: "Community",
+        job: "Why parents remember her, and feel safe asking.",
+        usually: "Talking at parents from behind a white coat.",
+        move: { kind: "beforeAfter", before: "A doctor posting tips", after: "A mom and doctor parents talk with" },
+        gets: "Recall, repeat visibility and a community that asks back.",
+      },
+    ],
+    flagship: {
+      step: { short: "60-day plan", title: "The 60-day plan" },
+      name: "Trust first, then authority, then recall",
+      what: "Three phases, each one earning the right to the next.",
+      timeline: [
+        { time: "Weeks 1–3", moment: "Trust: parenting anxiety, feeding myths, lactation support" },
+        { time: "Weeks 4–6", moment: "Authority: nutrition, growth milestones, immunity" },
+        { time: "Weeks 7–8", moment: "Recall: behind the scenes, motherhood, Q&As, trends", highlight: true },
+      ],
+    },
+    shift: {
+      from: "A doctor posting helpful tips.",
+      to: "One of the most trusted parenting and child health brands online.",
     },
   },
 ];
