@@ -65,7 +65,7 @@ const ref = (n: number, href: string): Reference => ({
 
 export const STRATEGIES: Strategy[] = [
   {
-    name: "The comeback expo",
+    name: "Ethnic wear brand",
     category: "Bridal & fashion expo",
     place: "Hyderabad",
     job: "Social relaunch",
