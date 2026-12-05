@@ -10,12 +10,12 @@ export function ComputerShowcase() {
         draggable={false}
         className="absolute inset-0 h-full w-full object-contain"
       />
-      {/* The animated logo loops silently on the screen (234 KB, no audio, 4:3 to fill the screen);
+      {/* The animated logo loops silently on the screen (127 KB, no audio, 4:3 to fill the screen);
           the still frame shows instantly while it loads. */}
       <div className="computer-screen" aria-hidden="true">
         <video
-          src="/logo-screen-arcade.mp4"
-          poster="/logo-screen-arcade-poster.webp"
+          src="/logo-screen-arcade2.mp4"
+          poster="/logo-screen-arcade2-poster.webp"
           autoPlay
           muted
           loop
