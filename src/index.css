@@ -2317,12 +2317,14 @@ html {
    (scanlines, vignette and glow built in) fills it edge to edge. */
 .computer-screen {
   position: absolute;
-  left: calc(378 / 1200 * 100%);
-  top: calc(244 / 1200 * 100%);
-  width: calc(461 / 1200 * 100%);
-  height: calc(351 / 1200 * 100%);
+  /* Exactly the glass (x380–826, y258–593 of the 1200px photo), so it
+     never spills onto the beige bevel. */
+  left: calc(380 / 1200 * 100%);
+  top: calc(258 / 1200 * 100%);
+  width: calc(447 / 1200 * 100%);
+  height: calc(336 / 1200 * 100%);
   overflow: hidden;
-  border-radius: 6% / 8%;
+  border-radius: 7% / 9%;
   background: #090907;
   pointer-events: none;
 }
