@@ -82,17 +82,18 @@ export default function App() {
     else setMenuOpen(false);
   }, [caseDetail, page]);
 
-  // The square: on the homepage it opens the menu; on any other page
-  // (menu, Services, Case Studies, a case study, Contact) it goes home.
+  // The menu square always opens the menu (from home or any page). On the
+  // menu itself it closes it, back to home.
+  const onMenuOnly = menuOpen && page === null && caseDetail === null;
   const onMenuButton = useCallback(() => {
-    if (isHome) {
-      setMenuOpen(true);
+    if (onMenuOnly) {
+      setMenuOpen(false);
       return;
     }
     setCaseDetail(null);
     setPage(null);
-    setMenuOpen(false);
-  }, [isHome]);
+    setMenuOpen(true);
+  }, [onMenuOnly]);
 
   const openContactFromHome = useCallback(() => setPage("contact"), []);
 
@@ -153,7 +154,7 @@ export default function App() {
         onNavigate={setCaseDetail}
       />
 
-      <MenuButton onClick={onMenuButton} skip={squareSkip} label={isHome ? "Menu" : "Home"} />
+      <MenuButton onClick={onMenuButton} skip={squareSkip} />
     </>
   );
 }
