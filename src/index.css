@@ -2359,9 +2359,10 @@ html {
   word-spacing: 0.1em;
 }
 
-/* Services / Case Studies titles: half the extra letter spacing above,
-   and a tighter gap between words. */
-.stack-head .page-title {
+/* Services / Case Studies titles and "Send a message": half the extra
+   letter spacing above, and a tighter gap between words. */
+.stack-head .page-title,
+.contact2-form-heading {
   letter-spacing: 0.03em;
   word-spacing: -0.15em;
 }
