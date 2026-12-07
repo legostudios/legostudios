@@ -3681,6 +3681,84 @@ html {
   font-size: 1rem;
 }
 
+/* Editorial trial, part 4: subheadings in Instrument Serif, and every
+   piece of text in black. Bands that were black become brand colours so
+   black text works everywhere. */
+.sr-detail.sr-detail--editorial :is(.sr-quote, .sr-verdict, .sr-gets p, .sr-shift-from, .sr-shift-to, .sr-cta-q) {
+  font-family: "Instrument Serif", Georgia, serif;
+  letter-spacing: 0;
+}
+
+.sr-detail.sr-detail--editorial :is(.sr-quote, .sr-verdict) {
+  font-size: clamp(2rem, 4.4vw, 3.8rem);
+  line-height: 1.04;
+}
+
+.sr-detail.sr-detail--editorial .sr-gets p {
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  line-height: 1.04;
+}
+
+.sr-detail.sr-detail--editorial :is(.sr-shift-from, .sr-shift-to) {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.06;
+}
+
+.sr-detail.sr-detail--editorial .sr-cta-q { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+
+/* Lever names on the cards, and the titles in lists (tiers, challenges,
+   outcomes): serif subheadings rather than dotted labels. */
+.sr-detail.sr-detail--editorial :is(.sr-lever .sr-label, .sr-tiers b, .sr-challenges b, .sr-outcomes b) {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 1.7vw, 1.6rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+.sr-detail.sr-detail--editorial .sr-tiers b { font-size: 1.3rem; }
+.sr-detail.sr-detail--editorial .sr-lever .sr-label { font-size: clamp(1.5rem, 2vw, 1.9rem); }
+
+/* All text black. */
+.sr-detail.sr-detail--editorial,
+.sr-detail.sr-detail--editorial :is(.sr-kicker, .sr-cover-name, .sr-usually, .sr-note, .sr-shift-from,
+  .sr-shift-to, .sr-tone--pink, .sr-step--black, .sr-step--black .sr-step-head, .sr-fmt, .sr-time,
+  .sr-phase h4, .sr-phase.is-key .sr-time, .sr-phase.is-key .sr-phase-title, .sr-titlecard .sr-label,
+  .sr-gets h4, .sr-cross, .sr-ba-before, .sr-ba-after, .sr-btn, .sr-ref-row a span) {
+  color: var(--color-brand-black);
+}
+
+.sr-detail.sr-detail--editorial .sr-shift-from s { text-decoration-color: var(--color-brand-black); }
+
+/* Belt and braces: nothing on this page may set its own text colour. */
+.sr-detail.sr-detail--editorial * { color: var(--color-brand-black) !important; }
+
+/* Cover: yellow instead of black. */
+.sr-detail.sr-detail--editorial .sr-cover { background: var(--color-brand-yellow); }
+.sr-detail.sr-detail--editorial .sr-chip { background: rgba(255, 255, 255, 0.6); }
+.sr-detail.sr-detail--editorial .sr-path li::after { background: var(--color-brand-black); }
+
+/* Flagship: pink instead of black. */
+.sr-detail.sr-detail--editorial .sr-step--black { background: var(--color-brand-pink); }
+.sr-detail.sr-detail--editorial .sr-timeline li::before { background: var(--color-brand-black); }
+.sr-detail.sr-detail--editorial .sr-timeline li.is-key::before { background: var(--color-brand-yellow); }
+.sr-detail.sr-detail--editorial .sr-phase-focus li { background: rgba(255, 255, 255, 0.35); }
+.sr-detail.sr-detail--editorial .sr-phase.is-key { background: none; }
+.sr-detail.sr-detail--editorial .sr-titlecard { background: rgba(255, 255, 255, 0.3); }
+
+/* Shift: both statements on white, the new one larger-feeling by weight of colour. */
+.sr-detail.sr-detail--editorial .sr-shift-from { background: rgba(255, 255, 255, 0.5); }
+.sr-detail.sr-detail--editorial .sr-shift-to { background: var(--color-brand-white); }
+
+.sr-detail.sr-detail--editorial .sr-btn { background: var(--color-brand-yellow); }
+
+.sr-detail.sr-detail--editorial .sr-cross { background: var(--color-brand-pink); }
+
+.sr-detail.sr-detail--editorial .sr-ba-after {
+  background: radial-gradient(120% 90% at 30% 20%, #f6e6c8 0%, #e2b47c 60%, #c98f4f 100%);
+}
+
 /* Desktop 3D stack: only a panel's resting spot counts for hover and click,
    not the part that slides out. Otherwise a panel sliding back passes under
    the pointer, re-hovers itself and flickers in and out. */
