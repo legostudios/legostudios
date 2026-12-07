@@ -3501,6 +3501,114 @@ html {
   .sr-detail--editorial .sr-move > .sr-why { padding-top: 4px; }
 }
 
+/* Editorial trial, part 2: no lines anywhere. Space, colour and small
+   squares do the separating; label text gets room to breathe. */
+.sr-detail.sr-detail--editorial :is(.sr-label, .sr-challenges b, .sr-outcomes b) {
+  letter-spacing: 0.04em;
+  word-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+.sr-detail.sr-detail--editorial :is(.sr-step-head, .sr-cover-name, .sr-move-name, .sr-fmt) {
+  letter-spacing: 0.02em;
+  word-spacing: 0;
+}
+
+.sr-detail.sr-detail--editorial :is(.sr-why p, .sr-insight, .sr-challenges p, .sr-outcomes p, .sr-phase p, .sr-examples li) {
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+}
+
+.sr-detail.sr-detail--editorial :is(
+  .sr-side, .sr-challenges ol, .sr-challenges li, .sr-move, .sr-move > div,
+  .sr-move > .sr-gets, .sr-tiers li, .sr-examples li, .sr-phase, .sr-outcomes li,
+  .sr-titlecard, .sr-shift-from, .sr-shift-to, .sr-chip, .sr-signals span,
+  .sr-tick, .sr-cross, .sr-ref-row a, .sr-ref-row a span, .sr-ba > div
+) {
+  border: 0;
+}
+
+/* The flagship timeline: just the markers, no track. */
+.sr-detail.sr-detail--editorial .sr-timeline::before { display: none; }
+.sr-detail.sr-detail--editorial .sr-timeline li::before { border: 0; }
+
+/* Chips and tags become soft filled pills. */
+.sr-detail.sr-detail--editorial .sr-chip {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sr-detail.sr-detail--editorial .sr-signals span {
+  padding: 6px 12px;
+  background: #f1f1f1;
+}
+
+.sr-detail.sr-detail--editorial .sr-tick { background: var(--color-brand-sky); }
+
+.sr-detail.sr-detail--editorial .sr-cross {
+  background: var(--color-brand-pink);
+  color: var(--color-brand-white);
+}
+
+/* 02: the sides and the challenges sit on space alone. */
+.sr-detail.sr-detail--editorial .sr-side { padding: 0; }
+.sr-detail.sr-detail--editorial .sr-challenges ol { row-gap: clamp(22px, 3.5vh, 34px); }
+.sr-detail.sr-detail--editorial .sr-challenges li { padding: 0; }
+
+/* 04: moves are separated by space; each part steps down the page. */
+.sr-detail.sr-detail--editorial .sr-move {
+  padding-top: 0;
+  margin-bottom: clamp(96px, 16vh, 168px);
+}
+
+.sr-detail.sr-detail--editorial .sr-move > .sr-gets {
+  margin-top: clamp(40px, 7vh, 64px);
+  padding: 0;
+}
+
+.sr-detail.sr-detail--editorial .sr-move > .sr-why { padding-top: clamp(40px, 7vh, 64px); }
+
+.sr-detail.sr-detail--editorial .sr-tiers { gap: 18px; }
+
+.sr-detail.sr-detail--editorial .sr-tiers li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.sr-detail.sr-detail--editorial .sr-tiers li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 8px;
+  height: 8px;
+  background: var(--color-brand-pink);
+}
+
+.sr-detail.sr-detail--editorial .sr-examples { gap: 12px; }
+
+.sr-detail.sr-detail--editorial .sr-examples li { padding: 0 0 0 20px; }
+.sr-detail.sr-detail--editorial .sr-examples li::before { top: 0.55em; }
+
+.sr-detail.sr-detail--editorial .sr-ref-row a span { background: rgba(255, 255, 255, 0.9); }
+
+/* 05 / 06: phases and outcomes on space alone; the key phase is lit yellow. */
+.sr-detail.sr-detail--editorial .sr-phases { gap: clamp(28px, 4vw, 48px); }
+.sr-detail.sr-detail--editorial .sr-phase { padding: 0; }
+.sr-detail.sr-detail--editorial .sr-phase.is-key .sr-phase-title { color: var(--color-brand-yellow); }
+
+.sr-detail.sr-detail--editorial .sr-phase-focus li {
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sr-detail.sr-detail--editorial .sr-outcomes ul { row-gap: clamp(24px, 4vh, 36px); }
+.sr-detail.sr-detail--editorial .sr-outcomes li { padding: 0; }
+
+.sr-detail.sr-detail--editorial .sr-titlecard { background: rgba(255, 255, 255, 0.08); }
+
+.sr-detail.sr-detail--editorial .sr-shift-to { box-shadow: none; }
+
 /* Desktop 3D stack: only a panel's resting spot counts for hover and click,
    not the part that slides out. Otherwise a panel sliding back passes under
    the pointer, re-hovers itself and flickers in and out. */
