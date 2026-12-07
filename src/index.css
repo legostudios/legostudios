@@ -3261,10 +3261,11 @@ html {
 /* No rules between sections: the colour bands and space separate them. */
 .sr-detail--editorial .sr-step { border-bottom: 0; }
 
-/* Headings: the dotted font, bold, in sentence case (no all-caps). */
+/* Headings: the dotted font in its usual light, square-dot style, in
+   sentence case (no all-caps). */
 .sr-detail--editorial :is(.sr-label, .sr-step-head, .sr-cover-name, .sr-move-name, .sr-lever-n, .sr-fmt, .sr-time, .sr-ch-n, .sr-challenges b, .sr-outcomes b) {
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 300;
   font-variation-settings: "ELSH" 50;
   text-transform: none;
   letter-spacing: 0;
@@ -3272,7 +3273,7 @@ html {
 }
 
 .sr-detail--editorial :is(.sr-label, .sr-challenges b, .sr-outcomes b) {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.25;
 }
 
@@ -3363,8 +3364,8 @@ html {
   line-height: 1.05;
 }
 
-.sr-detail--editorial .sr-move-who .sr-label { color: #888; }
-.sr-detail--editorial .sr-move h4 { color: #888; }
+.sr-detail--editorial .sr-move-who .sr-label { color: #555; }
+.sr-detail--editorial .sr-move h4 { color: #555; }
 
 .sr-detail--editorial .sr-usually {
   font-size: 1.35rem;
