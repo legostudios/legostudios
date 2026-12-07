@@ -3772,6 +3772,18 @@ html {
   word-spacing: 0;
 }
 
+/* Cover tags and the step list in Instrument Serif too. */
+.sr-detail.sr-detail--editorial :is(.sr-chip, .sr-path) {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.3vw, 1.25rem);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  word-spacing: 0;
+}
+
+.sr-detail.sr-detail--editorial .sr-chip { padding: 6px 14px; }
+
 /* Desktop 3D stack: only a panel's resting spot counts for hover and click,
    not the part that slides out. Otherwise a panel sliding back passes under
    the pointer, re-hovers itself and flickers in and out. */
