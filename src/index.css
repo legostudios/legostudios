@@ -143,6 +143,15 @@ html {
   font-display: block;
 }
 
+/* Helvetica Neue Regular for body text: the visitor's own copy (Apple
+   devices have it); elsewhere the stack falls back to Helvetica / Arial. */
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("Helvetica Neue"), local("HelveticaNeue"), local("Helvetica Neue Regular");
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Brand primary / logo font: Bitcount Mono Single, "Book Square" cut
    (square elements = ELSH 50, book weight = 300). Used for page headings. */
 @font-face {
@@ -3608,6 +3617,69 @@ html {
 .sr-detail.sr-detail--editorial .sr-titlecard { background: rgba(255, 255, 255, 0.08); }
 
 .sr-detail.sr-detail--editorial .sr-shift-to { box-shadow: none; }
+
+/* Editorial trial, part 3: Helvetica Neue for body text; every heading
+   in Bitcount Mono Single Book Square (weight 300, square dots), in black. */
+.sr-detail.sr-detail--editorial {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+}
+
+.sr-detail.sr-detail--editorial :is(.sr-label, .sr-challenges b, .sr-outcomes b) {
+  font-weight: 300;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  word-spacing: 0;
+}
+
+.sr-detail.sr-detail--editorial :is(.sr-move h4, .sr-move-who .sr-label) { color: var(--color-brand-black); }
+
+/* Body sizes tuned for Helvetica (wider than the serif). */
+.sr-detail.sr-detail--editorial :is(.sr-quote, .sr-verdict) {
+  font-size: clamp(1.6rem, 3.4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.sr-detail.sr-detail--editorial .sr-gets p {
+  font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.sr-detail.sr-detail--editorial :is(.sr-insight, .sr-what) {
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.sr-detail.sr-detail--editorial :is(.sr-why p, .sr-usually, .sr-lever p, .sr-side ul, .sr-timeline p, .sr-phase-title) {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.sr-detail.sr-detail--editorial :is(.sr-examples li, .sr-tiers li, .sr-challenges p, .sr-outcomes p, .sr-phase p, .sr-move-intro, .sr-note, .sr-phase-focus li) {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.sr-detail.sr-detail--editorial .sr-lever p { font-size: 1.1rem; line-height: 1.35; }
+.sr-detail.sr-detail--editorial .sr-titlecard-line { font-size: clamp(1.15rem, 1.8vw, 1.6rem); }
+
+.sr-detail.sr-detail--editorial :is(.sr-shift-from, .sr-shift-to) {
+  font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.sr-detail.sr-detail--editorial .sr-cta-q {
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  letter-spacing: -0.015em;
+}
+
+.sr-detail.sr-detail--editorial .sr-btn {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+}
 
 /* Desktop 3D stack: only a panel's resting spot counts for hover and click,
    not the part that slides out. Otherwise a panel sliding back passes under
