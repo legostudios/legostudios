@@ -3525,7 +3525,7 @@ html {
 
 .sr-detail.sr-detail--editorial :is(.sr-why p, .sr-insight, .sr-challenges p, .sr-outcomes p, .sr-phase p, .sr-examples li) {
   line-height: 1.4;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.015em;
 }
 
 .sr-detail.sr-detail--editorial :is(
@@ -3757,6 +3757,19 @@ html {
 
 .sr-detail.sr-detail--editorial .sr-ba-after {
   background: radial-gradient(120% 90% at 30% 20%, #f6e6c8 0%, #e2b47c 60%, #c98f4f 100%);
+}
+
+/* Editorial trial, part 5: the small headings ("Our move", "Gets you",
+   "Why we proposed it"…) in Instrument Serif bold. The font ships one
+   regular cut, so the browser thickens it here (synthesis on for these only). */
+.sr-detail.sr-detail--editorial :is(h3.sr-label, h4.sr-label, .sr-move-who .sr-label, .sr-titlecard .sr-label) {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 700;
+  font-synthesis: weight;
+  font-size: clamp(1.15rem, 1.35vw, 1.3rem);
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  word-spacing: 0;
 }
 
 /* Desktop 3D stack: only a panel's resting spot counts for hover and click,
