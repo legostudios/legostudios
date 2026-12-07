@@ -3272,8 +3272,10 @@ html {
   word-spacing: -0.15em;
 }
 
+/* The small headings ("Usually", "Our move", tier names…) in bold. */
 .sr-detail--editorial :is(.sr-label, .sr-challenges b, .sr-outcomes b) {
   font-size: 16px;
+  font-weight: 700;
   line-height: 1.25;
 }
 
