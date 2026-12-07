@@ -3258,6 +3258,9 @@ html {
   --sr-hair: rgba(0, 0, 0, 0.18);
 }
 
+/* No rules between sections: the colour bands and space separate them. */
+.sr-detail--editorial .sr-step { border-bottom: 0; }
+
 /* 02: the two sides and the challenges become ruled lists, not boxes. */
 .sr-detail--editorial .sr-side {
   padding: 18px 0 0;
