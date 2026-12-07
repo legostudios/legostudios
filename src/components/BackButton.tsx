@@ -13,12 +13,12 @@ const HOPS = [
 // After the second dodge it slides back home and stays there to be clicked.
 const RETURN_MS = 650;
 
-// Once the game has played on a page, that page's arrow stays put for a
-// minute (then the game can play again).
+// Once the game has played, every page's arrow stays put for a minute
+// (then the game can play again). One shared timer for the whole site.
 const COOLDOWN_MS = 60_000;
 // Kept for the browser tab (survives a reload); in memory if storage is blocked.
 const memory = new Map<string, number>();
-const pageKey = () => "back-played:" + (typeof window === "undefined" ? "" : window.location.pathname);
+const pageKey = () => "back-played";
 const markPlayed = () => {
   memory.set(pageKey(), Date.now());
   try { sessionStorage.setItem(pageKey(), String(Date.now())); } catch { /* blocked */ }
@@ -34,15 +34,17 @@ const canDodge = () =>
 
 // The pixel Back arrow. On desktop it playfully steps aside from the mouse
 // twice, then slides back to its normal place and stays put to be clicked. Touch screens and
-// keyboard users get a normal button. It plays once per page, then that page's
-// arrow stays still for a minute.
+// keyboard users get a normal button. It plays once, then every arrow on the
+// site stays still for a minute.
 export function BackButton({ onClick, className }: { onClick: () => void; className: string }) {
   const ref = useRef<HTMLButtonElement>(null);
   const dodges = useRef(0);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   const onPointerEnter = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || dodges.current >= DODGES || !canDodge() || coolingDown()) return;
+    if (e.pointerType !== "mouse" || !canDodge() || coolingDown()) return;
+    // The minute is up: this arrow may play again.
+    if (dodges.current >= DODGES) dodges.current = 0;
     const el = ref.current;
     if (!el) return;
     const hop = HOPS[dodges.current];
