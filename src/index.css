@@ -3277,7 +3277,7 @@ html {
 }
 
 /* Section headings ("03 Our approach…") stay in capitals. */
-.sr-detail--editorial .sr-step-head { text-transform: uppercase; }
+.sr-detail--editorial .sr-step h2.sr-step-head { text-transform: uppercase; }
 
 .sr-detail--editorial .sr-tiers b { font-size: 13px; }
 .sr-detail--editorial .sr-signals span,
