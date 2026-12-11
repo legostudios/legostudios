@@ -80,8 +80,8 @@ export function StrategyPage({ index, onBack, onContact }: Props) {
 
   return (
     <PageShell open={index !== null} theme="white" layer="detail" label={s.name} onBack={onBack} scrollKey={last.current}>
-      {/* Trial: editorial layout on the first breakdown only. */}
-      <div className={`sr-detail ${last.current === 0 ? "sr-detail--editorial" : ""}`}>
+      {/* The editorial layout (no table grid, no lines, black text). */}
+      <div className="sr-detail sr-detail--editorial">
         <header className="sr-cover">
           <p className="sr-label sr-kicker">Strategy breakdown</p>
           <h1 className="sr-cover-name">{s.name}</h1>

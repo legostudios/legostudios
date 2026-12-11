@@ -3784,6 +3784,13 @@ html {
 
 .sr-detail.sr-detail--editorial .sr-chip { padding: 6px 14px; }
 
+/* The pink flagship band: white text (the one exception to all-black). */
+.sr-detail.sr-detail--editorial .sr-step--black,
+.sr-detail.sr-detail--editorial .sr-step--black * { color: var(--color-brand-white) !important; }
+.sr-detail.sr-detail--editorial .sr-step--black .sr-timeline li::before { background: var(--color-brand-white); }
+.sr-detail.sr-detail--editorial .sr-step--black .sr-timeline li.is-key::before { background: var(--color-brand-yellow); }
+.sr-detail.sr-detail--editorial .sr-step--black :is(.sr-titlecard, .sr-phase-focus li) { background: rgba(0, 0, 0, 0.14); }
+
 /* Desktop 3D stack: only a panel's resting spot counts for hover and click,
    not the part that slides out. Otherwise a panel sliding back passes under
    the pointer, re-hovers itself and flickers in and out. */
