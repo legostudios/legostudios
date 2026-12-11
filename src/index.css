@@ -2152,6 +2152,95 @@ html {
   .contact2, .contact2-bottom { gap: 0.6rem; }
 }
 
+/* Contact, calmer: "contact" at the same size as the other page titles,
+   and a larger, easier-to-read form as the main thing on the page. */
+.page-title.contact-word {
+  font-size: var(--section-title);
+  line-height: 1;
+}
+
+.contact2 {
+  justify-content: flex-start;
+  gap: clamp(2rem, 7vh, 5rem);
+}
+
+.contact2-form { width: min(900px, 66%); }
+.contact2-form .cform-grid { gap: clamp(1.1rem, 2.6vh, 1.8rem) 2.25rem; }
+.contact2-form .cform-field { gap: 0.35rem; }
+.contact2-form .cform-label { font-size: 1.2rem; color: var(--color-brand-black); }
+
+.contact2-form .cform input,
+.contact2-form .cform textarea,
+.contact2-form .cselect-trigger {
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+  font-size: 1.6rem;
+}
+
+.contact2-form .cselect::after { font-size: 1.6rem; }
+.contact2-form .cform textarea { height: clamp(4.5rem, 12vh, 7rem); }
+.contact2-form .cform-actions { margin-top: clamp(1.2rem, 3vh, 2rem); }
+
+.contact2-form .cform-submit {
+  padding: 0.85rem 1.9rem;
+  font-size: 1.4rem;
+}
+
+.contact2-form-heading {
+  font-size: 2rem;
+  margin-bottom: clamp(1rem, 2.5vh, 1.6rem);
+}
+
+@media (max-width: 767px) {
+  .page-title.contact-word { font-size: var(--section-title); }
+  .contact2 { gap: clamp(0.9rem, 4dvh, 2.5rem); }
+  .contact2-form { width: 100%; }
+  .contact2-form-heading { font-size: clamp(1.4rem, 3.4dvh, 1.8rem); margin-bottom: clamp(0.4rem, 1.6dvh, 1rem); }
+  .contact2-form .cform-grid { gap: clamp(0.5rem, 2dvh, 1.1rem); }
+  .contact2-form .cform-field { gap: 0.1rem; }
+  .contact2-form .cform-label { font-size: clamp(0.95rem, 2.2dvh, 1.1rem); }
+
+  .contact2-form .cform input,
+  .contact2-form .cform textarea,
+  .contact2-form .cselect-trigger {
+    padding-top: clamp(0.1rem, 0.6dvh, 0.35rem);
+    padding-bottom: clamp(0.1rem, 0.6dvh, 0.35rem);
+    font-size: clamp(1.1rem, 2.9dvh, 1.4rem);
+  }
+
+  .contact2-form .cselect::after { font-size: clamp(1.1rem, 2.9dvh, 1.4rem); }
+  .contact2-form .cform textarea { height: clamp(2.4rem, 8dvh, 4.8rem); }
+  .contact2-form .cform-actions { margin-top: clamp(0.6rem, 2.2dvh, 1.2rem); }
+
+  .contact2-form .cform-submit {
+    padding: clamp(0.5rem, 1.5dvh, 0.8rem) 1.5rem;
+    font-size: clamp(1.1rem, 2.8dvh, 1.3rem);
+  }
+}
+
+@media (max-width: 767px) and (max-height: 720px) {
+  .contact2 { gap: 0.7rem; }
+  .contact2-form-heading { font-size: 1.35rem; margin-bottom: 0.4rem; }
+  .contact2-form .cform-grid { gap: 0.45rem; }
+  .contact2-form .cform-label { font-size: 0.92rem; }
+
+  .contact2-form .cform input,
+  .contact2-form .cform textarea,
+  .contact2-form .cselect-trigger { font-size: 1.05rem; padding-top: 0.1rem; padding-bottom: 0.1rem; }
+
+  .contact2-form .cform textarea { height: 2.2rem; }
+  .contact2-form .cform-actions { margin-top: 0.55rem; }
+  .contact2-form .cform-submit { padding: 0.45rem 1.4rem; font-size: 1.05rem; }
+}
+
+@media (max-width: 767px) and (max-height: 620px) {
+  .contact2-form .cform-grid { gap: 0.3rem; }
+  .contact2-form .cform-label { font-size: 0.85rem; }
+  .contact2-form .cform textarea { height: 2rem; }
+  .contact2-form .cform-actions { margin-top: 0.5rem; }
+  .contact2 { gap: 0.6rem; }
+}
+
 /* Dropdown opening upward (not enough room below). */
 .cselect.is-up .cselect-list {
   top: auto;
